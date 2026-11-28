@@ -1,7 +1,9 @@
 import type { Holding } from '@/models'
 export type { Holding } from '@/models'
 
-const API = 'http://localhost:8000/api/portfolio'
+import { API_BASE } from '@/lib/config'
+
+const API = `${API_BASE}/api/portfolio`
 export const PORTFOLIO_CHANGED = 'stockapp:portfolio-changed'
 
 function token() {

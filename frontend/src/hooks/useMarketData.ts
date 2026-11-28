@@ -12,8 +12,10 @@ export function currencyFor(quote?: Quote | null, fallback?: string) {
   return quote?.currency || fallback || 'USDT'
 }
 
-const WS_URL = 'ws://localhost:8000/ws/market-data'
-const API = 'http://localhost:8000'
+import { API_BASE, WS_BASE } from '@/lib/config'
+
+const WS_URL = `${WS_BASE}/ws/market-data`
+const API = API_BASE
 
 /** Normalise a symbol for the API. Indian symbols like "RELIANCE (NSE)"
  * are kept intact; crypto "BTC/USDT" becomes "BTCUSDT". */

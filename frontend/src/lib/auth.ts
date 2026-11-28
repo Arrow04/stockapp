@@ -1,6 +1,8 @@
 "use client"
 
-const API = "http://localhost:8000/api/auth"
+import { API_BASE } from "@/lib/config"
+
+const API = `${API_BASE}/api/auth`
 const TOKEN_KEY = "stockapp_token"
 const USER_KEY = "stockapp_user"
 
