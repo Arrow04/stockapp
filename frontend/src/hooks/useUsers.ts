@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react'
 import { AppUser, getUsers, USERS_CHANGED_EVENT } from '@/lib/users'
 
 export function useUsers() {
-  const [users, setUsers] = useState<AppUser[]>(() => getUsers())
+  // Start empty on both server and client to avoid hydration mismatch;
+  // localStorage is only available (and only differs) in the browser.
+  const [users, setUsers] = useState<AppUser[]>([])
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    const refresh = () => setUsers(getUsers())
+    const refresh = () => { setUsers(getUsers()); setLoaded(true) }
     refresh()
     window.addEventListener(USERS_CHANGED_EVENT, refresh)
     window.addEventListener('storage', refresh)
@@ -17,5 +20,5 @@ export function useUsers() {
     }
   }, [])
 
-  return users
+  return { users, loaded }
 }

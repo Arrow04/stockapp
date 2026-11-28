@@ -18,7 +18,7 @@ const ROLES: UserRole[] = ['Admin', 'Trader', 'Viewer']
 
 export default function UsersPage() {
   useRequireAuth()
-  const users = useUsers()
+  const { users, loaded } = useUsers()
   const [userEmail, setUserEmail] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -126,7 +126,12 @@ export default function UsersPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filtered.length === 0 && (
+                  {!loaded && (
+                    <tr>
+                      <td colSpan={6} className="px-6 py-16 text-center text-slate-400">Loading…</td>
+                    </tr>
+                  )}
+                  {loaded && filtered.length === 0 && (
                     <tr>
                       <td colSpan={6} className="px-6 py-16 text-center text-slate-400">
                         No users found. Try a different search or add a new user.
